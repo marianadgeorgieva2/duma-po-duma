@@ -1,44 +1,48 @@
-# Дума по дума
+# Дума по дума (Word by Word)
 
-Българска игра с думи за iOS: кръг с букви и кръстословица. Ionic + Angular (standalone, signals) + Capacitor. Безплатна с реклами. Подробностите са в `README.md`.
-С потребителя се говори на български, кратко.
+A Bulgarian word game for iOS: a letter wheel and a crossword. Ionic + Angular (standalone, signals) + Capacitor. Free with ads. Details are in `README.md`.
 
-## Основна версия (прочети първо)
-**Тази папка е основната версия** (потребителят го потвърди на 29.12.2026). `../dumapodduma` е по-старата „дзен градина“ (115 нива); пази се за справка, не я променяй и не я презаписвай. Двете имат един и същ `appId`, затова на един телефон стои само едната.
+## Language
+- Everything uploaded to GitHub is in English: commit messages, README, this file, other documents, pull requests, the repository description.
+- The game itself (interface, words, level text) stays in Bulgarian.
+- Talk to the user in Bulgarian, briefly.
 
-Само в `../dumapodduma`:
-- светъл дизайн „дзен градина“ (`src/styles.scss`, `ui/home.ts`, `ui/play.ts`), по-малко колело за ниски екрани
-- реклама само по желание: 50 монети, до 5 на ден, може да се затвори; няма реклами между нивата и няма „Без реклами“
-- махнати са „Избери буква“ (100) и полето `bonus`
+## Main version (read first)
+**This folder is the main version** (confirmed by the user on 2026-12-29). `../dumapodduma` is the older "zen garden" version (115 levels); it is kept for reference, so do not change or overwrite it. Both use the same `appId`, so only one of them can be installed on a phone.
 
-Само тук: 318 нива, 3 лесни начални, „Как се играе“ и обяснение на бутоните, клетки с реклама ▶, подсещане за оценка, нощният дизайн „Пълнолуние“.
+Only in `../dumapodduma`:
+- the light "zen garden" design (`src/styles.scss`, `ui/home.ts`, `ui/play.ts`), a smaller wheel for short screens
+- ads only on request: 50 coins, up to 5 a day, can be closed; no ads between levels and no „Без реклами“ (No ads)
+- „Избери буква“ (Pick a letter, 100) and the `bonus` field are removed
 
-Записът е със същия ключ в двете версии. `load()` чете и стария вид: нивото се мести с 3 напред заради началните нива, монетите и редът се пазят.
+Only here: 318 levels, 3 easy starter levels, „Как се играе“ (How to play) and the button tour, ad cells ▶, the rating prompt, the „Пълнолуние“ (Full Moon) night design.
 
-## Докъде сме
-- „Пълнолуние“ е пренесен в приложението: `core/scene.ts` рисува нощното езеро на canvas под всички екрани (местата, луната, светулките), а екраните в `ui/*` са прозрачни над него. Цветовете са CSS променливи в `src/styles.scss`. Прототипът `design/palnolunie.html` остава за справка.
-- 8 места по 40 нива: Рила, Родопи, Белоградчик, Мелник, Крушуна, Камчия, Калиакра, Черно море (`LEVELS_PER_PLACE`). Луната се пълни с намерените думи.
-- Между нивата има поздравление (`PRAISE` в `ui/play.ts`), а на всяко 10-о ниво „Вече N нива зад гърба ти!“.
-- iPhone: минимална iOS 16, тъмен режим, само изправен екран, тъмносин начален екран.
+Both versions save under the same key. `load()` also reads the old format: the level moves 3 forward because of the starter levels, and the coins and order are kept.
 
-## Следващи стъпки
-1. 10 от старите нива (id до 200) са с 8–9 реда и клетките им стават дребни на малък iPhone. Пренареди ги до 7 реда.
-2. Виж на истински iPhone дали анимациите са гладки.
-3. AdMob, покупки (StoreKit), `appId` в `capacitor.config.ts`, `APP_STORE_ID` в `core/review.service.ts`, иконка.
+## Current state
+- „Пълнолуние“ is ported to the app: `core/scene.ts` draws the night lake on a canvas under all screens (the places, the moon, the fireflies), and the screens in `ui/*` are transparent above it. Colors are CSS variables in `src/styles.scss`. The prototype `design/palnolunie.html` is kept for reference.
+- 8 places, 40 levels each: Рила, Родопи, Белоградчик, Мелник, Крушуна, Камчия, Калиакра, Черно море (`LEVELS_PER_PLACE`). The moon fills up as words are found.
+- There is a congratulation between levels (`PRAISE` in `ui/play.ts`), and on every 10th level „Вече N нива зад гърба ти!“ (N levels behind you already!).
+- iPhone: minimum iOS 16, dark mode, portrait only, dark blue launch screen.
 
-## Какво иска потребителят
-- **Думи:** истински български, не руски. Без членувани, без множествено число. Махнати и да не се връщат: ГРАНИ, ДОМА, ТАК, ГОЛЕМИ, ЦАП, ДВЕ.
-- **Първите 3 нива:** лесни, най-много 3 думи.
-- **Дизайн:** дзен, изчистен, ефирен, почти без бордери; тъмни зелено, тюркоаз и синьо, без розово; меки градиенти и плавни движения; само прости форми и силуети.
-- **Четимост:** буквите в кръга и в кръстословицата са тъмни на бяло и едри. Думата, която се пише, стои едро над кръга.
-- **Махнати неща, да не се връщат:** звук и вибрация, книга на думите, звания, безплатни подсказки, бонус монети, дневно предизвикателство.
-- Бутоните за подсказки показват цената (50/100/200) и са неактивни, когато монетите не стигат. Реклама дава 100 монети.
-- Рекламите остават както са (решено на 29.12.2026, не питай пак): реклама на всеки 3 нива, „Без реклами“ 4,99 €, 100 монети за изгледана реклама, трите подсказки с „Избери буква“.
-- Редът на нивата е различен за всеки играч и се пази в записа.
+## Next steps
+1. 10 of the old levels (ids up to 200) have 8–9 rows, so their cells get small on a small iPhone. Rearrange them to 7 rows at most.
+2. Check on a real iPhone that the animations are smooth.
+3. AdMob, purchases (StoreKit), `appId` in `capacitor.config.ts`, `APP_STORE_ID` in `core/review.service.ts`, app icon.
 
-## Правила в кода
-- Не променяй ключа и формата на записа (`dumapodduma.save.v1`) без прехвърляне на стария: `load()` в `game.service.ts`.
-- `levels.ts` и `grids.ts` са свързани. След промяна на думи: `tools/gen-more.mjs` за id от 201 нагоре. `tools/gen-crosswords.mjs` преминава през **всички** нива и ще пренареди и новите, затова след него пусни пак `gen-more.mjs`. Накрая `npm run validate:levels`.
-- Оценка само през системния прозорец на Apple, без собствен прозорец със звезди.
-- Версия с линк: `npm run build:demo` → `dist/demo/browser` (навигация в паметта, `app.config.demo.ts`), качена като артефакт `5768b47e-be91-478d-b13f-5a5e40c0e295`. Обновявай го само когато потребителят поиска. Публичният „играем демо“ е със старата версия.
+## What the user wants
+- **Words:** real Bulgarian, not Russian. No definite forms, no plurals. Removed and not to come back: ГРАНИ, ДОМА, ТАК, ГОЛЕМИ, ЦАП, ДВЕ.
+- **First 3 levels:** easy, 3 words at most.
+- **Design:** zen, clean, airy, almost no borders; dark greens, turquoise and blue, no pink; soft gradients and smooth motion; only simple shapes and silhouettes.
+- **Readability:** letters in the wheel and the crossword are dark on white and large. The word being typed is shown large above the wheel.
+- **Removed, not to come back:** sound and vibration, word book, titles, free hints, bonus coins, daily challenge.
+- The hint buttons show their price (50/100/200) and are disabled when there are not enough coins. An ad gives 100 coins.
+- Ads stay as they are (decided on 2026-12-29, do not ask again): an ad every 3 levels, „Без реклами“ for 4.99 €, 100 coins per watched ad, all three hints including „Избери буква“.
+- The level order is different for each player and is kept in the save.
+
+## Code rules
+- Do not change the save key or format (`dumapodduma.save.v1`) without migrating the old one: `load()` in `game.service.ts`.
+- `levels.ts` and `grids.ts` are linked. After changing words: `tools/gen-more.mjs` for ids from 201 up. `tools/gen-crosswords.mjs` goes through **all** levels and will rearrange the new ones too, so run `gen-more.mjs` again after it. Finish with `npm run validate:levels`.
+- Ask for ratings only through Apple's system dialog, never a custom one with stars.
+- Link version: `npm run build:demo` → `dist/demo/browser` (in-memory navigation, `app.config.demo.ts`), uploaded as artifact `5768b47e-be91-478d-b13f-5a5e40c0e295`. Update it only when the user asks. The public „играем демо“ artifact has the old version.
 - iOS: `npm run build && npx cap sync ios && npx cap open ios`.
