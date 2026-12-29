@@ -1,0 +1,46 @@
+@import '@fontsource/nunito/cyrillic-600.css';
+@import '@fontsource/nunito/cyrillic-700.css';
+@import '@fontsource/nunito/latin-600.css';
+@import '@fontsource/nunito/latin-700.css';
+@import '@fontsource/comfortaa/cyrillic-300.css';
+@import '@fontsource/comfortaa/cyrillic-400.css';
+@import '@fontsource/comfortaa/cyrillic-600.css';
+@import '@fontsource/comfortaa/latin-400.css';
+
+/* „Пълнолуние“: пейзажът се рисува от core/scene.ts, екраните са прозрачни над него */
+:root {
+  color-scheme: dark;
+  --bg: #04203F; --tx: #fff; --mu: rgba(235,255,252,.8); --ink: #0A3A56; --err: #FFC2A8;
+  --glass: rgba(150,240,235,.14); --btn: rgba(120,235,235,.22); --moon: linear-gradient(155deg, #fff, #F1FCF9 60%, #CDEDE9);
+  --deep: linear-gradient(140deg, #0B7C80, #0B4F86); --gold: linear-gradient(135deg, #FFE79A, #F0B93F);
+  --ease: cubic-bezier(.2,.8,.3,1);
+  --round: 'Comfortaa', 'Nunito', sans-serif;
+  --ion-background-color: var(--bg);
+  --ion-text-color: var(--tx);
+  --ion-font-family: 'Nunito', system-ui, sans-serif;
+  --ion-safe-area-top: env(safe-area-inset-top);
+  --ion-safe-area-bottom: env(safe-area-inset-bottom);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { background: var(--bg); color: var(--tx); font: 600 16px/1.3 'Nunito', system-ui, sans-serif; margin: 0; height: 100%; overflow: hidden; user-select: none; -webkit-user-select: none; }
+ion-content { --background: transparent; }
+.ion-page { background: transparent; }
+
+.screen { display: flex; flex-direction: column; min-height: 100%; padding: calc(12px + var(--ion-safe-area-top)) 20px calc(14px + var(--ion-safe-area-bottom)); max-width: 440px; margin: 0 auto; }
+.bar { position: relative; display: flex; align-items: center; justify-content: space-between; height: 48px; flex: none; }
+.title { font: 400 22px/1.2 var(--round); margin: 0; }
+button { font: inherit; color: inherit; border: 0; padding: 0; cursor: pointer; touch-action: manipulation; }
+button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.round { width: 48px; height: 48px; flex: none; border-radius: 50%; background: none; display: grid; place-items: center; }
+.money { display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 6px; background: none; font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.coin { flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--gold); }
+.line-icon { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.btn { width: 100%; height: 60px; flex: none; border-radius: 30px; background: var(--btn); color: #fff; font-weight: 700; font-size: 18px; transition: transform .3s var(--ease); }
+.btn:active { transform: scale(.97); }
+.btn.main { position: relative; overflow: hidden; }
+.btn.main::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 35%, rgba(255,255,255,.24) 50%, transparent 65%); animation: sheen 5s ease-in-out infinite; }
+@keyframes sheen { 0%, 20% { transform: translateX(-100%); } 75%, 100% { transform: translateX(100%); } }
+.muted { color: var(--mu); }
+.rise { animation: rise .8s var(--ease) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

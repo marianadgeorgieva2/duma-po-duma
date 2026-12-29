@@ -1,0 +1,45 @@
+{
+  "name": "dumapodduma",
+  "version": "0.0.0",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "build:demo": "ng build --configuration production,demo",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test",
+    "validate:levels": "node --experimental-strip-types tools/validate-levels.mjs",
+    "gen:grids": "node --experimental-strip-types tools/gen-crosswords.mjs"
+  },
+  "private": true,
+  "packageManager": "npm@10.9.9",
+  "dependencies": {
+    "@angular/common": "^22.3.0",
+    "@angular/compiler": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/forms": "^22.3.0",
+    "@angular/platform-browser": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "@capacitor-community/in-app-review": "^9.0.0",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/ios": "^9.2.0",
+    "@capacitor/preferences": "^9.0.2",
+    "@fontsource/comfortaa": "^6.0.1",
+    "@fontsource/nunito": "^6.0.1",
+    "@ionic/angular": "^9.1.1",
+    "ionicons": "^8.1.1",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.3.2",
+    "@angular/cli": "^22.3.2",
+    "@angular/compiler-cli": "^22.3.0",
+    "@capacitor/cli": "^9.2.1",
+    "dictionary-bg": "^2.0.0",
+    "nspell": "^2.1.5",
+    "prettier": "^3.8.1",
+    "typescript": "~6.0.2"
+  }
+}
